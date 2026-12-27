@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plainfield waitlist</title>
+<style>
+body{font-family:system-ui;background:#fff;color:#0b2a80;max-width:420px;margin:auto;padding:40px 20px}
+h1{color:#1457ff;font-size:48px;margin:0}
+input:not([type=checkbox]),button{width:100%;box-sizing:border-box;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #b8ccff;font-size:16px}
+button{background:#1457ff;color:#fff;border:0;font-weight:700}
+label{display:block;margin:10px 0}
+</style>
+<h1>Plainfield</h1>
+<p>Your form, one question at a time.</p>
+<form id="f">
+  <input name="name" placeholder="Your name" required>
+  <input name="email" type="email" placeholder="Your email" required>
+  <label><input type="checkbox" name="plainfield" checked> Plainfield (6th March 2027)</label>
+  <label><input type="checkbox" name="sketch"> Sketch to Site (30th March 2027)</label>
+  <button>Join the waitlist</button>
+  <small>We only use your details for launch updates.</small>
+  <p id="msg"></p>
+</form>
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+  msg.textContent = 'Joining...';
+  try {
+    const r = await fetch('/api/join', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(Object.fromEntries(new FormData(f)))
+    });
+    msg.textContent = r.ok ? "You're in! 🎉" : 'Something went wrong. Try again.';
+  } catch {
+    msg.textContent = 'No connection. Try again.';
+  }
+};
+</script>
